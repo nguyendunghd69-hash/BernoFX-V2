@@ -2,7 +2,7 @@
   <img src="docs/architecture.png" width="700" alt="BernoFX V2 Architecture"/>
 </p>
 
-<h1 align="center">🤖 BernoFX V2 — Telegram-to-MT5 Trading Bot</h1>
+<h1 align="center">🤖 BernoFX V2 �?Telegram-to-MT5 Trading Bot</h1>
 
 <p align="center">
   <strong>Automated Signal Copier · Triple Take-Profit · Partial Close · Italian VIP Formatter</strong>
@@ -31,66 +31,45 @@
 1. 📡 **Monitors** a premium Telegram VIP signal channel 24/7
 2. 🧠 **Classifies & Parses** 7 types of market messages (signals, TP hits, SL hits, approaching, trade closed, updates)
 3. 🔍 **Filters** only 3-TP signals for high-quality trade setups
-4. ⚡ **Executes** trades on MT5 with auto-calculated lot sizes
+4. �?**Executes** trades on MT5 with auto-calculated lot sizes
 5. 📊 **Manages** partial closes at each TP level with smart SL management
 6. 🇮🇹 **Formats** and forwards all signals in professional Italian to a client VIP group
 
 ---
 
-## 🏗️ System Architecture
+## 🏗�?System Architecture
 
 ```
-┌─────────────────────┐     ┌──────────────────────┐     ┌─────────────────────┐
-│  Signal Source      │     │   Python Monitor     │     │   MT5 Terminal      │
-│  (Telegram VIP)     │────▶│                      │────▶│                     │
-│                     │     │  ● Message Parser    │     │  ● Expert Advisor   │
-│  SIGNAL ALERT       │     │  ● Signal Filter     │     │  ● Auto Lot Size   │
-│  TP1/TP2/TP3 HIT   │     │  ● Italian Formatter │     │  ● Partial Close    │
-│  SL HIT             │     │  ● State Manager     │     │  ● SL Management   │
-└─────────────────────┘     │  ● Chain Tracker     │     └─────────────────────┘
-                            │                      │
-                            │         │            │
-                            └─────────┼────────────┘
-                                      │
-                                      ▼
-                            ┌──────────────────────┐
-                            │  Client VIP Channel  │
-                            │  (Italian Formatted) │
-                            │                      │
-                            │  📊 Segnale BernøFx   │
-                            │  📍 XAUUSD BUY        │
-                            │  💎 TP1/TP2/TP3        │
-                            └──────────────────────┘
-```
+┌─────────────────────�?    ┌──────────────────────�?    ┌─────────────────────�?�? Signal Source      �?    �?  Python Monitor     �?    �?  MT5 Terminal      �?�? (Telegram VIP)     │────▶│                      │────▶│                     �?�?                    �?    �? �?Message Parser    �?    �? �?Expert Advisor   �?�? SIGNAL ALERT       �?    �? �?Signal Filter     �?    �? �?Auto Lot Size   �?�? TP1/TP2/TP3 HIT   �?    �? �?Italian Formatter �?    �? �?Partial Close    �?�? SL HIT             �?    �? �?State Manager     �?    �? �?SL Management   �?└─────────────────────�?    �? �?Chain Tracker     �?    └─────────────────────�?                            �?                     �?                            �?        �?           �?                            └─────────┼────────────�?                                      �?                                      �?                            ┌──────────────────────�?                            �? Client VIP Channel  �?                            �? (Italian Formatted) �?                            �?                     �?                            �? 📊 Segnale BernøFx   �?                            �? 📍 XAUUSD BUY        �?                            �? 💎 TP1/TP2/TP3        �?                            └──────────────────────�?```
 
 ---
 
 ## 📸 Live Screenshots
 
-### MT5 — Account $100K (XM Global)
+### MT5 �?Account $100K (XM Global)
 <p align="center">
   <img src="docs/mt5_100k_live.png" width="700" alt="MT5 100K Account"/>
 </p>
 
-> **Balance: €31,705** · EA: BernoFX V2 · Status: Active · Lot: 3.00 · Triple TP lines on chart
+> **Balance: �?1,705** · EA: BernoFX V2 · Status: Active · Lot: 3.00 · Triple TP lines on chart
 
-### MT5 — Account $10K (XM Global)
+### MT5 �?Account $10K (XM Global)
 <p align="center">
   <img src="docs/mt5_10k_live.png" width="700" alt="MT5 10K Account"/>
 </p>
 
-> **Balance: €3,150** · EA: BernoFX V2 · Status: Active · Lot: 0.30
+> **Balance: �?,150** · EA: BernoFX V2 · Status: Active · Lot: 0.30
 
-### BernøFx Trinity — VIP Channel (Live)
+### BernøFx Trinity �?VIP Channel (Live)
 <p align="center">
   <img src="docs/telegram_vip_live.png" width="500" alt="BernøFx Trinity VIP"/>
 </p>
 
-> Live signal forwarding: Signal → TP Approaching → SL Hit — all reply-linked to original signal.
+> Live signal forwarding: Signal �?TP Approaching �?SL Hit �?all reply-linked to original signal.
 
 ---
 
-## ✨ Key Features
+## �?Key Features
 
 ### 🔄 Telegram Monitor (Python)
 - **Real-time** message monitoring via Telethon API
@@ -101,7 +80,7 @@
 - **Reply forwarding**: Follow-up messages reply to original signal in VIP channel
 - **Auto-restart**: Batch launcher with 5-second restart loop
 
-### ⚡ MT5 Expert Advisor (MQL5)
+### �?MT5 Expert Advisor (MQL5)
 - **Auto lot sizing**: `Balance ÷ 1000 × 0.03` (configurable)
 - **Triple Take-Profit**: Partial close 1/3 at each TP level
 - **Smart SL management**:
@@ -120,20 +99,20 @@
 
 ---
 
-## 🎯 Trading Logic — Example
+## 🎯 Trading Logic �?Example
 
 ```
 Signal: SELL XAUUSD @ 4742.03
 SL: 4756.91 | TP1: 4727.85 | TP2: 4712.11 | TP3: 4697.58
-Account: $10,000 → Lot: 0.30
+Account: $10,000 �?Lot: 0.30
 ```
 
 | Event | Action | Volume | SL |
 |-------|--------|--------|----|
 | **Open** | SELL 0.30 lot | 0.30 | 4756.91 |
-| **TP1 Hit** | Close 0.10 lot | 0.20 | → 4742.03 (break-even) |
+| **TP1 Hit** | Close 0.10 lot | 0.20 | �?4742.03 (break-even) |
 | **TP2 Hit** | Close 0.10 lot | 0.10 | 4742.03 (stay) |
-| **TP3 Hit** | Close 0.10 lot | 0.00 ✅ | Trade complete |
+| **TP3 Hit** | Close 0.10 lot | 0.00 �?| Trade complete |
 
 ---
 
@@ -152,31 +131,31 @@ Account: $10,000 → Lot: 0.30
 💎 TP2: 4591 (200 pips)
 💎 TP3: 4598 (300 pips)
 
-✅ Usare il proprio risk management.
+�?Usare il proprio risk management.
 ```
 
-### ✅ TP Hit (Reply to Signal)
+### �?TP Hit (Reply to Signal)
 ```
 📊 Segnale BernøFx 📊
 
-💎 TP1 PRESO — XAUUSD
+💎 TP1 PRESO �?XAUUSD
 
 📈 Profitto +100 pips
 🔒 SL spostato in Break Even
 ```
 
-### ❌ SL Hit (Reply to Signal)
+### �?SL Hit (Reply to Signal)
 ```
 📊 Segnale BernøFx 📊
 
-⛔️ STOP LOSS PRESO — XAUUSD
+⛔️ STOP LOSS PRESO �?XAUUSD
 
 📉 -100 pips
 ```
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠�?Tech Stack
 
 | Component | Technology |
 |-----------|-----------|
@@ -194,20 +173,20 @@ Account: $10,000 → Lot: 0.30
 ```
 BernoFX-V2/
 ├── MT5_EA/
-│   └── BernoFX_V2.mq5           # Expert Advisor (order engine)
+�?  └── BernoFX_V2.mq5           # Expert Advisor (order engine)
 ├── TG_parser/
-│   ├── config.py                 # API credentials & channel config
-│   ├── tg_monitor.py             # Main monitor loop + event handlers
-│   ├── message_parser.py         # Signal classification & data extraction
-│   ├── message_formatter.py      # Italian formatting with emoji
-│   ├── state_manager.py          # Chain tracker, dedup, signal writer
-│   ├── requirements.txt          # Python dependencies (telethon)
-│   ├── start_monitor.bat         # Auto-restart launcher
-│   └── install_service.bat       # Windows Service installer
+�?  ├── config.py                 # API credentials & channel config
+�?  ├── tg_monitor.py             # Main monitor loop + event handlers
+�?  ├── message_parser.py         # Signal classification & data extraction
+�?  ├── message_formatter.py      # Italian formatting with emoji
+�?  ├── state_manager.py          # Chain tracker, dedup, signal writer
+�?  ├── requirements.txt          # Python dependencies (telethon)
+�?  ├── start_monitor.bat         # Auto-restart launcher
+�?  └── install_service.bat       # Windows Service installer
 ├── docs/
-│   ├── architecture.png
-│   ├── mt5_dashboard.png
-│   └── telegram_signals.png
+�?  ├── architecture.png
+�?  ├── mt5_dashboard.png
+�?  └── telegram_signals.png
 └── README.md
 ```
 
@@ -217,7 +196,7 @@ BernoFX-V2/
 
 > This is a **showcase repository**. Source code is not included.
 > This system is deployed in production for a private client.
-> For inquiries, contact **VQuant Development**.
+> For inquiries, contact **BernoFX Team**.
 
 ---
 
@@ -228,7 +207,7 @@ All rights reserved. This software is proprietary and confidential.
 ---
 
 <p align="center">
-  <strong>Built with ❤️ by VQuant</strong>
+  <strong>Built with ❤️ by BernoFX</strong>
   <br/>
   <em>Automated Trading Solutions</em>
 </p>
